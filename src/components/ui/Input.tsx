@@ -11,7 +11,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className = "", label, error, icon, dir, ...props }, ref) => {
+  ({ className = "", label, error, icon, dir, onFocus, onBlur, ...props }, ref) => {
     const [focused, setFocused] = useState(false);
 
     return (
@@ -44,11 +44,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             `}
             onFocus={(e) => {
               setFocused(true);
-              props.onFocus?.(e);
+              onFocus?.(e);
             }}
             onBlur={(e) => {
               setFocused(false);
-              props.onBlur?.(e);
+              onBlur?.(e);
             }}
             {...props}
           />

@@ -45,7 +45,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ) : icon ? (
           <span className="flex-shrink-0">{icon}</span>
         ) : null}
-        {children}
+        {loading ? null : children}
       </motion.button>
     );
   }

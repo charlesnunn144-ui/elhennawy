@@ -3,7 +3,6 @@ import { z } from "zod";
 export const registerSchema = z.object({
   name: z
     .string()
-    .min(3, "الاسم يجب أن يحتوي على 3 كلمات على الأقل")
     .refine(
       (val) => val.trim().split(/\s+/).length >= 3,
       "الاسم يجب أن يحتوي على 3 كلمات على الأقل"

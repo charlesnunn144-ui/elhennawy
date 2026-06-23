@@ -15,22 +15,30 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 
-const grades = [
-  { value: "GRADE_3_PREPARATORY", label: "الصف الثالث الإعدادي" },
-  { value: "GRADE_1_SECONDARY", label: "الصف الأول الثانوي" },
-  { value: "GRADE_2_SECONDARY", label: "الصف الثاني الثانوي" },
-  { value: "GRADE_3_SECONDARY", label: "الصف الثالث الثانوي" },
-];
+const gradeLabels: Record<string, { ar: string; en: string }> = {
+  GRADE_3_PREPARATORY: { ar: "الصف الثالث الإعدادي", en: "3rd Preparatory" },
+  GRADE_1_SECONDARY: { ar: "الصف الأول الثانوي", en: "1st Secondary" },
+  GRADE_2_SECONDARY: { ar: "الصف الثاني الثانوي", en: "2nd Secondary" },
+  GRADE_3_SECONDARY: { ar: "الصف الثالث الثانوي", en: "3rd Secondary" },
+};
 
-const courseTypes = [
-  { value: "ARABIC", label: "عربي" },
-  { value: "LANGUAGES", label: "لغات" },
-];
+const courseTypeLabels: Record<string, { ar: string; en: string }> = {
+  ARABIC: { ar: "عربي", en: "Arabic" },
+  LANGUAGES: { ar: "لغات", en: "Languages" },
+};
 
 export default function RegisterPage() {
   const locale = useLocale();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const grades = Object.entries(gradeLabels).map(([value, labels]) => ({
+    value,
+    label: labels[locale as "ar" | "en"] || labels.ar,
+  }));
+  const courseTypes = Object.entries(courseTypeLabels).map(([value, labels]) => ({
+    value,
+    label: labels[locale as "ar" | "en"] || labels.ar,
+  }));
 
   const {
     register,

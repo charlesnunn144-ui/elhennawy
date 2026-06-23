@@ -42,7 +42,7 @@
     "noAccount": "ليس لديك حساب؟",
     "hasAccount": "لديك حساب بالفعل؟",
     "createAccount": "إنشاء حساب جديد",
-    "loginWithGoogle": "Continue with Google",
+    "loginWithGoogle": "تسجيل الدخول باستخدام Google",
     "googleEmailNotLinked": "هذا البريد الإلكتروني غير مرتبط بأي حساب على المنصة",
     "passwordRequirements": "8 أحرف على الأقل",
     "nameRequirements": "يجب أن يحتوي على 3 كلمات على الأقل",

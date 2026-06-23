@@ -39,11 +39,11 @@ export const authConfig: NextAuthConfig = {
           ? await prisma.user.findUnique({ where: { email: identifier } })
           : await prisma.user.findUnique({ where: { phone: identifier } });
 
-        if (!user) throw new Error("المستخدم غير موجود");
-        if (user.status !== "ACTIVE") throw new Error("الحساب غير نشط");
+        if (!user) return null;
+        if (user.status !== "ACTIVE") return null;
 
         const isValid = await bcrypt.compare(password, user.passwordHash);
-        if (!isValid) throw new Error("كلمة المرور غير صحيحة");
+        if (!isValid) return null;
 
         await prisma.loginHistory.create({
           data: {
@@ -104,11 +104,8 @@ export const authConfig: NextAuthConfig = {
         if (!email) return false;
 
         const user = await prisma.user.findUnique({ where: { email } });
-        if (!user) {
-          throw new Error("هذا البريد الإلكتروني غير مرتبط بأي حساب على المنصة");
-        }
-        if (user.status !== "ACTIVE") {
-          throw new Error("الحساب غير نشط");
+        if (!user || user.status !== "ACTIVE") {
+          return false;
         }
         return true;
       }

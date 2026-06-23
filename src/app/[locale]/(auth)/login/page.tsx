@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
@@ -30,6 +30,12 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error === "AccessDenied") toast.error("البريد الإلكتروني غير مرتبط بأي حساب على المنصة");
+    else if (error === "OAuthSignin") toast.error("حدث خطأ في تسجيل الدخول عبر Google");
+  }, [searchParams]);
+
   const onSubmit = async (data: LoginFormData) => {
     setLoading(true);
     try {
@@ -40,7 +46,7 @@ export default function LoginPage() {
       });
 
       if (result?.error) {
-        toast.error(result.error);
+        toast.error("بيانات الدخول غير صحيحة");
         return;
       }
 
@@ -56,14 +62,9 @@ export default function LoginPage() {
 
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
-    try {
-      await signIn("google", {
-        callbackUrl: `/${locale}/dashboard`,
-      });
-    } catch {
-      toast.error(t(locale, "common.error"));
-      setGoogleLoading(false);
-    }
+    await signIn("google", {
+      callbackUrl: `/${locale}/dashboard`,
+    });
   };
 
   return (
